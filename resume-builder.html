@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Resume Builder — ATS-Friendly CV Maker | Michael Web™</title>
+<meta name="description" content="Build a clean, ATS-friendly resume for free. Fill in your details, preview it live, and download a print-ready PDF. Built by Michael Web™, Abuja, Nigeria." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#09080f" />
+<link rel="shortcut icon" href="Mi.png" type="image/x-icon">
+<script src="consent.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Space+Mono:wght@400;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Georgia&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#09080f; --surface:#0f0d17; --card:#14121f; --line:#211f2e; --line2:#2c2940;
+  --orange:#f7941d; --yellow:#ffd400; --magenta:#e0059c; --purple:#7c2ae8; --cyan:#00c2d6;
+  --grad: linear-gradient(90deg, var(--orange), var(--yellow), var(--magenta), var(--purple), var(--cyan));
+  --text:#f4f2ec; --muted:#6d6882; --muted2:#a29cb8;
+  --font-d:'Unbounded',sans-serif; --font-m:'Space Mono',monospace; --font-b:'Inter',sans-serif;
+}
+body{font-family:var(--font-b);background:var(--ink);color:var(--text)}
+
+/* ── NAV (matches main site) ── */
+nav{
+  position:sticky; top:0; z-index:200; display:flex; align-items:center; justify-content:space-between;
+  padding:16px 40px; background:rgba(9,8,15,0.92); backdrop-filter:blur(20px); border-bottom:1px solid var(--line);
+}
+.nav-logo{font-family:var(--font-d);font-weight:700;font-size:1rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav-logo img{width:24px;height:24px}
+.nav-back{font-family:var(--font-m);font-size:.72rem;color:var(--muted2);text-decoration:none}
+.nav-back:hover{color:var(--yellow)}
+
+/* ── HEADER ── */
+.rb-header{padding:56px 40px 36px; max-width:1200px; margin:0 auto}
+.rb-eyebrow{font-family:var(--font-m);font-size:.72rem;color:var(--muted2);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.rb-eyebrow::before{content:'';width:22px;height:1px;background:var(--grad)}
+.rb-title{font-family:var(--font-d);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.rb-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rb-sub{color:var(--muted2);max-width:560px;line-height:1.7;font-size:.94rem}
+
+/* ── LAYOUT ── */
+.rb-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1400px;margin:0 auto;padding:0 40px 80px;align-items:start}
+.rb-form{padding-right:36px}
+.rb-preview-col{position:sticky; top:76px}
+
+.rb-block{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:22px;margin-bottom:16px}
+.rb-block-title{font-family:var(--font-d);font-weight:700;font-size:.95rem;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.rb-add{font-family:var(--font-m);font-size:.66rem;color:var(--yellow);background:none;border:1px solid var(--line2);border-radius:20px;padding:6px 12px;cursor:pointer}
+.rb-add:hover{border-color:var(--yellow)}
+.rb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.rb-field{margin-bottom:12px}
+.rb-field label{font-family:var(--font-m);font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);display:block;margin-bottom:6px}
+.rb-field input,.rb-field textarea{
+  width:100%;background:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:11px 12px;
+  color:var(--text);font-family:var(--font-b);font-size:.85rem;outline:none;transition:border-color .2s;
+}
+.rb-field input:focus,.rb-field textarea:focus{border-color:var(--yellow)}
+.rb-field textarea{resize:vertical;min-height:70px}
+.rb-hint{font-size:.68rem;color:var(--muted);margin-top:4px}
+
+.rb-entry{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;position:relative}
+.rb-entry:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.rb-remove{position:absolute;top:14px;right:0;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem}
+.rb-remove:hover{color:var(--magenta)}
+
+/* ── PREVIEW PAGE (paper) ── */
+.rb-toolbar{display:flex;gap:10px;margin-bottom:16px}
+.rb-btn{
+  font-family:var(--font-m);font-size:.74rem;font-weight:700;padding:11px 20px;border-radius:6px;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .2s;
+}
+.rb-btn.primary{background:var(--text);color:#000}
+.rb-btn.primary:hover{background:var(--yellow);transform:translateY(-1px)}
+.rb-btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--muted2)}
+.rb-btn.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+
+#resume-page{
+  background:#ffffff; color:#1a1a1a; width:100%; max-width:100%; min-height:600px;
+  padding:44px 46px; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,.5);
+  font-family:Georgia, 'Times New Roman', serif; font-size:13px; line-height:1.55;
+}
+#resume-page .r-name{font-size:24px;font-weight:700;letter-spacing:.01em}
+#resume-page .r-role{font-size:13px;color:#444;margin-top:2px}
+#resume-page .r-contact{font-size:11.5px;color:#333;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px}
+#resume-page .r-sep{border:none;border-top:1px solid #ccc;margin:16px 0}
+#resume-page h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#111;margin-bottom:8px;border-bottom:1.5px solid #111;padding-bottom:3px}
+#resume-page .r-section{margin-bottom:18px}
+#resume-page .r-summary{font-size:12.5px;color:#222}
+#resume-page .r-item{margin-bottom:12px}
+#resume-page .r-item-head{display:flex;justify-content:space-between;font-weight:700;font-size:12.5px}
+#resume-page .r-item-sub{font-size:12px;color:#444;font-style:italic;margin-bottom:4px}
+#resume-page ul{margin:0 0 0 16px;padding:0}
+#resume-page li{font-size:12px;color:#222;margin-bottom:3px}
+#resume-page .r-skills{font-size:12px;color:#222}
+#resume-page .r-empty{color:#aaa;font-style:italic}
+
+.rb-ats-tips{margin-top:16px;font-family:var(--font-m);font-size:.68rem;color:var(--muted2);line-height:1.9}
+.rb-ats-tips b{color:var(--yellow)}
+
+@media (max-width:980px){
+  .rb-wrap{grid-template-columns:1fr}
+  .rb-form{padding-right:0}
+  .rb-preview-col{position:static}
+}
+
+/* ── PRINT ── */
+@media print{
+  body *{visibility:hidden}
+  #resume-page, #resume-page *{visibility:visible}
+  #resume-page{position:absolute;top:0;left:0;width:100%;box-shadow:none;border-radius:0;padding:0.5in}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="Mi.png" alt="Michael Web logo">Michael Web™</a>
+  <a href="index.html#contact" class="nav-back">← back to site</a>
+</nav>
+
+<div class="rb-header">
+  <div class="rb-eyebrow">free tool</div>
+  <h1 class="rb-title">Build an <span>ATS-ready</span> resume</h1>
+  <p class="rb-sub">Fill in your details on the left, watch your resume build itself on the right, then download it as a clean, single-column PDF that applicant tracking systems can actually read.</p>
+</div>
+
+<div class="rb-wrap">
+  <div class="rb-form">
+
+    <div class="rb-block">
+      <div class="rb-block-title">Contact Info</div>
+      <div class="rb-row">
+        <div class="rb-field"><label>Full Name</label><input id="f-name" placeholder="Jane Doe"></div>
+        <div class="rb-field"><label>Target Role</label><input id="f-role" placeholder="Frontend Developer"></div>
+      </div>
+      <div class="rb-row">
+        <div class="rb-field"><label>Email</label><input id="f-email" placeholder="jane@email.com"></div>
+        <div class="rb-field"><label>Phone</label><input id="f-phone" placeholder="080..."></div>
+      </div>
+      <div class="rb-row">
+        <div class="rb-field"><label>Location</label><input id="f-location" placeholder="Abuja, Nigeria"></div>
+        <div class="rb-field"><label>LinkedIn / Portfolio</label><input id="f-link" placeholder="linkedin.com/in/janedoe"></div>
+      </div>
+    </div>
+
+    <div class="rb-block">
+      <div class="rb-block-title">Professional Summary</div>
+      <div class="rb-field">
+        <textarea id="f-summary" rows="4" placeholder="2–3 sentences on who you are and what you bring."></textarea>
+        <div class="rb-hint">Keep it specific — mention your role, years of experience, and one standout strength.</div>
+      </div>
+    </div>
+
+    <div class="rb-block">
+      <div class="rb-block-title">Experience <button class="rb-add" onclick="addExperience()">+ Add role</button></div>
+      <div id="exp-list"></div>
+    </div>
+
+    <div class="rb-block">
+      <div class="rb-block-title">Education <button class="rb-add" onclick="addEducation()">+ Add school</button></div>
+      <div id="edu-list"></div>
+    </div>
+
+    <div class="rb-block">
+      <div class="rb-block-title">Skills</div>
+      <div class="rb-field">
+        <input id="f-skills" placeholder="JavaScript, Firebase, Git, Responsive Design">
+        <div class="rb-hint">Comma-separated. Match keywords from the job description where genuinely true.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rb-preview-col">
+    <div class="rb-toolbar">
+      <button class="rb-btn primary" onclick="window.print()">⬇ Download PDF</button>
+      <button class="rb-btn ghost" onclick="copyPlainText()">📋 Copy as plain text</button>
+    </div>
+    <div id="resume-page"></div>
+    <div class="rb-ats-tips">
+      <b>Why this is ATS-safe:</b> single column, no tables, no icons or graphics, standard section headings, plain text export available. Most tracking systems fail on multi-column layouts and images.
+    </div>
+  </div>
+</div>
+
+<script>
+let experiences = [];
+let education = [];
+
+function addExperience(){
+  experiences.push({ title:'', company:'', location:'', start:'', end:'', bullets:'' });
+  renderExperienceForm();
+  render();
+}
+function removeExperience(i){ experiences.splice(i,1); renderExperienceForm(); render(); }
+function renderExperienceForm(){
+  const wrap = document.getElementById('exp-list');
+  wrap.innerHTML = experiences.map((e,i) => `
+    <div class="rb-entry">
+      <button class="rb-remove" onclick="removeExperience(${i})">✕</button>
+      <div class="rb-row">
+        <div class="rb-field"><label>Job Title</label><input value="${e.title}" oninput="experiences[${i}].title=this.value;render()"></div>
+        <div class="rb-field"><label>Company</label><input value="${e.company}" oninput="experiences[${i}].company=this.value;render()"></div>
+      </div>
+      <div class="rb-row">
+        <div class="rb-field"><label>Start</label><input placeholder="Jan 2023" value="${e.start}" oninput="experiences[${i}].start=this.value;render()"></div>
+        <div class="rb-field"><label>End</label><input placeholder="Present" value="${e.end}" oninput="experiences[${i}].end=this.value;render()"></div>
+      </div>
+      <div class="rb-field"><label>Location</label><input value="${e.location}" oninput="experiences[${i}].location=this.value;render()"></div>
+      <div class="rb-field">
+        <label>Key achievements (one per line)</label>
+        <textarea rows="3" oninput="experiences[${i}].bullets=this.value;render()">${e.bullets}</textarea>
+      </div>
+    </div>`).join('');
+}
+
+function addEducation(){
+  education.push({ degree:'', school:'', location:'', year:'' });
+  renderEducationForm();
+  render();
+}
+function removeEducation(i){ education.splice(i,1); renderEducationForm(); render(); }
+function renderEducationForm(){
+  const wrap = document.getElementById('edu-list');
+  wrap.innerHTML = education.map((e,i) => `
+    <div class="rb-entry">
+      <button class="rb-remove" onclick="removeEducation(${i})">✕</button>
+      <div class="rb-row">
+        <div class="rb-field"><label>Degree / Certificate</label><input value="${e.degree}" oninput="education[${i}].degree=this.value;render()"></div>
+        <div class="rb-field"><label>Year</label><input placeholder="2024" value="${e.year}" oninput="education[${i}].year=this.value;render()"></div>
+      </div>
+      <div class="rb-field"><label>School / Institution</label><input value="${e.school}" oninput="education[${i}].school=this.value;render()"></div>
+    </div>`).join('');
+}
+
+function esc(s){ return (s||'').replace(/</g,'&lt;'); }
+
+function render(){
+  const name = document.getElementById('f-name').value || 'Your Name';
+  const role = document.getElementById('f-role').value;
+  const email = document.getElementById('f-email').value;
+  const phone = document.getElementById('f-phone').value;
+  const location = document.getElementById('f-location').value;
+  const link = document.getElementById('f-link').value;
+  const summary = document.getElementById('f-summary').value;
+  const skills = document.getElementById('f-skills').value;
+
+  const contactBits = [email, phone, location, link].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ');
+
+  const expHtml = experiences.length ? experiences.map(e => `
+    <div class="r-item">
+      <div class="r-item-head"><span>${esc(e.title)||'Job Title'}${e.company ? ' — '+esc(e.company) : ''}</span><span>${esc(e.start)}${e.start||e.end?' – ':''}${esc(e.end)}</span></div>
+      ${e.location ? `<div class="r-item-sub">${esc(e.location)}</div>` : ''}
+      ${e.bullets ? `<ul>${e.bullets.split('\n').filter(Boolean).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </div>`).join('') : '<div class="r-empty">Add your work experience on the left.</div>';
+
+  const eduHtml = education.length ? education.map(e => `
+    <div class="r-item">
+      <div class="r-item-head"><span>${esc(e.degree)||'Degree'}</span><span>${esc(e.year)}</span></div>
+      ${e.school ? `<div class="r-item-sub">${esc(e.school)}${e.location? ', '+esc(e.location):''}</div>` : ''}
+    </div>`).join('') : '<div class="r-empty">Add your education on the left.</div>';
+
+  document.getElementById('resume-page').innerHTML = `
+    <div class="r-name">${esc(name)}</div>
+    ${role ? `<div class="r-role">${esc(role)}</div>` : ''}
+    ${contactBits ? `<div class="r-contact">${contactBits}</div>` : ''}
+    <hr class="r-sep">
+    ${summary ? `<div class="r-section"><h3>Summary</h3><div class="r-summary">${esc(summary)}</div></div>` : ''}
+    <div class="r-section"><h3>Experience</h3>${expHtml}</div>
+    <div class="r-section"><h3>Education</h3>${eduHtml}</div>
+    ${skills ? `<div class="r-section"><h3>Skills</h3><div class="r-skills">${esc(skills)}</div></div>` : ''}
+  `;
+}
+
+function copyPlainText(){
+  const name = document.getElementById('f-name').value || 'Your Name';
+  const role = document.getElementById('f-role').value;
+  const email = document.getElementById('f-email').value;
+  const phone = document.getElementById('f-phone').value;
+  const location = document.getElementById('f-location').value;
+  const link = document.getElementById('f-link').value;
+  const summary = document.getElementById('f-summary').value;
+  const skills = document.getElementById('f-skills').value;
+
+  let out = `${name}\n${role}\n${[email,phone,location,link].filter(Boolean).join(' | ')}\n\n`;
+  if (summary) out += `SUMMARY\n${summary}\n\n`;
+  out += `EXPERIENCE\n`;
+  experiences.forEach(e => {
+    out += `${e.title || 'Job Title'}${e.company ? ' — '+e.company : ''} (${e.start} - ${e.end})\n`;
+    if (e.location) out += `${e.location}\n`;
+    (e.bullets||'').split('\n').filter(Boolean).forEach(b => out += `- ${b}\n`);
+    out += '\n';
+  });
+  out += `EDUCATION\n`;
+  education.forEach(e => { out += `${e.degree || 'Degree'} — ${e.school} (${e.year})\n`; });
+  if (skills) out += `\nSKILLS\n${skills}\n`;
+
+  navigator.clipboard.writeText(out).then(() => alert('Resume copied as plain text — paste it wherever you need.'));
+}
+
+document.querySelectorAll('#f-name,#f-role,#f-email,#f-phone,#f-location,#f-link,#f-summary,#f-skills')
+  .forEach(el => el.addEventListener('input', render));
+
+addExperience();
+addEducation();
+render();
+
+document.title = "Free Resume Builder — ATS-Friendly CV Maker | Michael Web™";
+</script>
+<p style="text-align:center;padding:20px;font-size:12px">Made by <a href="https://ln.run/Cgu98" target="_blank" rel="noopener"><b>Michael Web™</b></a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a> · <a href="terms.html">Terms of Use</a> · <button type="button" class="text-btn" data-cookie-settings>Cookie settings</button></p>
+</body>
+</html>
