@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chukwuemeka119.github.io/Michaelweb/sitemap.xml
