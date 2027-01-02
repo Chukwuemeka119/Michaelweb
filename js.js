@@ -52,14 +52,22 @@ document.querySelector('#skills-grid').innerHTML = groups.map(g => `<article cla
 const services = [['🌐', 'Website Development', 'Responsive websites using HTML, CSS and JavaScript.', 'Live'], ['📦', 'Stocker POS', 'Inventory and point-of-sale tooling for practical small-business workflows.', 'Project'], ['📊', 'Microsoft 365 Training', 'Practical Word, Excel and PowerPoint learning support.', 'Service'], ['🎬', 'Video Editing', 'Edits for birthdays, presentations and events.', 'Service'], ['✦', 'AI Image & Design', 'AI-assisted image generation, rebranding, flyers and banners.', 'Service'], ['⌘', 'Web Tutorials', 'Beginner-friendly practical web-development learning resources.', 'Learning']];
 document.querySelector('#services-grid').innerHTML = services.map(x => `<article class="service reveal"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small></article>`).join('');
 
-/* ═══════════ Community feedback summary (not a verbatim quote) ═══════════ */
-document.querySelector('#reviews-grid').innerHTML = `
-  <article class="service review-status">
-    <small>TESTIMONIALS · TRANSPARENT FEEDBACK</small>
-    <h3>No published customer reviews yet</h3>
-    <p>I only publish genuine feedback after receiving it and getting permission from the person who shared it. I won't invent customer quotes or present informal comments as formal endorsements.</p>
-    <p>If you've explored or used a Michael Web project, you can share your experience below.</p>
-  </article>`;
+/* ═══════════ Published community feedback summaries ═══════════
+   These are edited summaries of feedback shared with permission,
+   not verbatim customer quotations. */
+const reviews = [
+  ['MUMMY AKA · MUMMY AKA SHOP', 'Good service and a positive experience', 'Feedback shared with permission: the service has been good, with dependable support and pleasing timing.'],
+  ['EJIKE', 'Clean interface and good service', 'Feedback shared with permission: the interface is nice, the service is good, and the overall experience has been positive.'],
+  ['ADAYI', 'Reliable service', 'Feedback shared with permission: reliability and the quality of the service stand out.'],
+  ['STOCKER USER · ANONYMOUS', 'A clear, well-built experience', 'Feedback shared anonymously: Stocker has a nice interface and a good database.'],
+  ['STOCKER USER · ANONYMOUS', 'Dependable performance', 'Feedback shared anonymously: Stocker is reliable, and its timing and overall performance have been good.']
+];
+document.querySelector('#reviews-grid').innerHTML = reviews.map(r => `
+  <article class="service">
+    <small>${r[0]}</small>
+    <h3>${r[1]}</h3>
+    <p>${r[2]}</p>
+  </article>`).join('');
 
 /* ═══════════ Journey ═══════════ */
 const journey = [['Early Learning', 'Built foundational interest in computers, science and technology.'], ['Web Development', 'Practiced HTML, CSS, JavaScript and responsive web development.'], ['Building Real Projects', 'Developed practical projects including Stocker and other web applications.'], ['Business Technology', 'Explored how software can solve real problems for Nigerian businesses.'], ['Cybersecurity Interest', 'Started exploring cybersecurity, networking and Linux concepts.'], ['University — Cybersecurity', 'Currently studying Cybersecurity at university, developing knowledge in computing, networking, information security and secure technology.']];
