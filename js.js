@@ -54,11 +54,11 @@ document.querySelector('#services-grid').innerHTML = services.map(x => `<article
 
 /* ═══════════ Community feedback summary (not a verbatim quote) ═══════════ */
 document.querySelector('#reviews-grid').innerHTML = `
-  <article class="service">
-    <small>COMMUNITY FEEDBACK · PROJECT USERS</small>
-    <h3>Encouraging responses</h3>
-    <p>Michael has received positive and encouraging feedback from people who have explored or used projects including FUTMINNA Map and the Mummy Aka Shop solution, alongside other work. This is a summary of feedback received, not a direct quotation or a formal endorsement.</p>
-    <p>That feedback is appreciated and helps guide continued improvements.</p>
+  <article class="service review-status">
+    <small>TESTIMONIALS · TRANSPARENT FEEDBACK</small>
+    <h3>No published customer reviews yet</h3>
+    <p>I only publish genuine feedback after receiving it and getting permission from the person who shared it. I won't invent customer quotes or present informal comments as formal endorsements.</p>
+    <p>If you've explored or used a Michael Web project, you can share your experience below.</p>
   </article>`;
 
 /* ═══════════ Journey ═══════════ */
@@ -233,13 +233,13 @@ function initAssistant() {
     body.dataset.greeted = '1';
     addMsg('bot', "Hey 👋 welcome to Michael Web — I'm Koziness, Michael's site assistant. Ask me about services, pricing, or timelines, or leave your contact and Michael will reach out personally.");
     logMessage('bot', 'greeting');
-    setQuickChips(['What services do you offer?', "What's your pricing?", 'Talk to Michael']);
+    setQuickChips(['What is FUTMINNA Map?', 'What services do you offer?', "What's your pricing?", 'Talk to Michael']);
   }
 
   const faq = [
     { k: ['services', 'service', 'offer'], a: "We build websites, StockSavvy (a POS/inventory system), teach Microsoft 365, edit video, AI picture generation, flyers and banner creation, and run web tutorials. Which one are you interested in?" },
     { k: ['price', 'pricing', 'cost', 'budget', 'how much'], a: "Pricing depends on scope — tell me roughly what you're building and I can point you in the right direction, or leave your contact and Michael will send a real quote." },
-    { k: ['futminna', 'fut minna', 'campus map', 'gidan kwano', 'map project'], a: "FUTMINNA Map is a student-focused campus mapping project built by Michael for the Federal University of Technology, Minna, with its current focus on Gidan Kwano Campus and nearby areas. It helps students and newcomers find useful places around campus. The project uses HTML, CSS, JavaScript, Leaflet and Firebase. It supports map place submissions that are reviewed by admins, place sharing, walking routes and offline support. Map categories include academic locations, hostels, food, services, transport and other places. The map is still evolving, and its coverage depends on verified contributions. Explore it here: https://chukwuemeka119.github.io/Web/ — GitHub: https://github.com/Chukwuemeka119/Web" },
+    { k: ['futminna', 'futmina', 'fut minna', 'fut mina', 'campus map', 'gidan kwano', 'map project'], a: "FUTMINNA Map (also searched as FUTMINA Map) is Michael's student-focused campus map for the Federal University of Technology, Minna. Its current focus is Gidan Kwano Campus and nearby areas. It helps students and newcomers discover campus places. It is built with HTML, CSS, JavaScript, Leaflet and Firebase. Its features include exploring places, submitting new locations for admin review, sharing place links, walking routes and offline support. Categories include academic locations, hostels, food, services, transport and other places. Coverage is still growing and depends on verified student contributions, so not every location may be listed yet. Open the live map: https://chukwuemeka119.github.io/Web/ . View the source: https://github.com/Chukwuemeka119/Web" },
     { k: ['how does futminna map work', 'what is futminna map', 'about futminna map'], a: "FUTMINNA Map is a campus navigation and place-discovery project for FUTMINNA students and visitors. Users can explore campus locations and submit places for admin review. It is designed to grow through accurate student contributions, so not every location may be listed yet. Open the map: https://chukwuemeka119.github.io/Web/" },
     { k: ['testimonial', 'testimonials', 'reviews', 'feedback', 'what do people say'], a: "Michael has received encouraging feedback from people who have explored or used projects including FUTMINNA Map and the Mummy Aka Shop solution, as well as other work. This is a general summary of feedback received, not a verbatim customer quote or a formal endorsement. The feedback is appreciated and helps guide ongoing improvements." },
     { k: ['stocksavvy', 'pos', 'inventory'], a: "StockSavvy is a real-time inventory & point-of-sale system for Nigerian businesses — stock tracking, sales logging, multi-user access. Want the link to try it?" },
@@ -257,7 +257,16 @@ function initAssistant() {
     { k: ['when was this page created', 'this page'], a: "This page was built by Michael using HTML5, CSS, and JavaScript, and is kept up to date." },
     { k: ['experience'], a: "You'll find info about Michael's experience further up this page — check the About section." },
   ];
-  function matchFaq(msg) { const low = msg.toLowerCase(); for (const f of faq) if (f.k.some(k => new RegExp('\\b' + k + '\\b').test(low))) return f.a; return null; }
+  function matchFaq(msg) {
+    const low = msg.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    // Catch common spellings and natural questions about the campus map first.
+    if (/\bfutminna\b|\bfutmina\b|\bfut minna\b|\bfut mina\b|\bgidan kwano\b/.test(low) ||
+        (low.includes('map') && /campus|university|school|location|place|navigation|project/.test(low))) {
+      return "FUTMINNA Map (also searched as FUTMINA Map) is Michael's student-focused campus map for the Federal University of Technology, Minna. Its current focus is Gidan Kwano Campus and nearby areas. It helps students and newcomers discover campus places. It is built with HTML, CSS, JavaScript, Leaflet and Firebase. Its features include exploring places, submitting new locations for admin review, sharing place links, walking routes and offline support. Categories include academic locations, hostels, food, services, transport and other places. Coverage is still growing and depends on verified student contributions, so not every location may be listed yet. Open the live map: https://chukwuemeka119.github.io/Web/ . View the source: https://github.com/Chukwuemeka119/Web";
+    }
+    for (const f of faq) if (f.k.some(k => low.includes(k.toLowerCase()))) return f.a;
+    return null;
+  }
 
   let awaitingLead = false, leadData = {}, leadStep = 0;
 
