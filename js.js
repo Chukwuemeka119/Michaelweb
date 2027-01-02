@@ -60,7 +60,7 @@ const reviews = [
   ['EJIKE', 'Clean interface and good service', 'Feedback shared with permission: the interface is nice, the service is good, and the overall experience has been positive.'],
   ['ADAYI', 'Reliable service', 'Feedback shared with permission: reliability and the quality of the service stand out.'],
   ['STOCKER USER · ANONYMOUS', 'A clear, well-built experience', 'Feedback shared anonymously: Stocker has a nice interface and a good database.'],
-  ['STOCKER USER · ANONYMOUS', 'Dependable performance', 'Feedback shared anonymously: Stocker is reliable, and its timing and overall performance have been good.']
+  ['LUWIE LIFE · COLLABORATION', 'A positive collaboration experience', 'Working together on Stocker was a good experience. The collaboration went well, and we appreciate the teamwork and effort put into the project. Looking forward to more projects.']
 ];
 document.querySelector('#reviews-grid').innerHTML = reviews.map(r => `
   <article class="service">
