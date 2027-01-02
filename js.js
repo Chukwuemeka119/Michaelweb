@@ -52,12 +52,14 @@ document.querySelector('#skills-grid').innerHTML = groups.map(g => `<article cla
 const services = [['🌐', 'Website Development', 'Responsive websites using HTML, CSS and JavaScript.', 'Live'], ['📦', 'StockSavvy POS', 'Inventory and point-of-sale tooling for practical small-business workflows.', 'Project'], ['📊', 'Microsoft 365 Training', 'Practical Word, Excel and PowerPoint learning support.', 'Service'], ['🎬', 'Video Editing', 'Edits for birthdays, presentations and events.', 'Service'], ['✦', 'AI Image & Design', 'AI-assisted image generation, rebranding, flyers and banners.', 'Service'], ['⌘', 'Web Tutorials', 'Beginner-friendly practical web-development learning resources.', 'Learning']];
 document.querySelector('#services-grid').innerHTML = services.map(x => `<article class="service reveal"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small></article>`).join('');
 
-/* ═══════════ Testimonials: add only real ones, with permission ═══════════ */
-const reviews = [
-  // { name: 'Client name', role: 'Business or relationship', text: 'Their own words' },
-];
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-document.querySelector('#reviews-grid').innerHTML = reviews.map(r => `<figure class="service"><blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b><br><small>${esc(r.role)}</small></figcaption></figure>`).join('');
+/* ═══════════ Community feedback summary (not a verbatim quote) ═══════════ */
+document.querySelector('#reviews-grid').innerHTML = `
+  <article class="service">
+    <small>COMMUNITY FEEDBACK · PROJECT USERS</small>
+    <h3>Encouraging responses</h3>
+    <p>Michael has received positive and encouraging feedback from people who have explored or used projects including FUTMINNA Map and the Mummy Aka Shop solution, alongside other work. This is a summary of feedback received, not a direct quotation or a formal endorsement.</p>
+    <p>That feedback is appreciated and helps guide continued improvements.</p>
+  </article>`;
 
 /* ═══════════ Journey ═══════════ */
 const journey = [['Early Learning', 'Built foundational interest in computers, science and technology.'], ['Web Development', 'Practiced HTML, CSS, JavaScript and responsive web development.'], ['Building Real Projects', 'Developed practical projects including StockSavvy and other web applications.'], ['Business Technology', 'Explored how software can solve real problems for Nigerian businesses.'], ['Cybersecurity Interest', 'Started exploring cybersecurity, networking and Linux concepts.'], ['Next Chapter', 'Preparing for university-level study in Software Engineering / Computer Science.']];
@@ -239,6 +241,7 @@ function initAssistant() {
     { k: ['price', 'pricing', 'cost', 'budget', 'how much'], a: "Pricing depends on scope — tell me roughly what you're building and I can point you in the right direction, or leave your contact and Michael will send a real quote." },
     { k: ['futminna', 'fut minna', 'campus map', 'gidan kwano', 'map project'], a: "FUTMINNA Map is a student-focused campus mapping project built by Michael for the Federal University of Technology, Minna, with its current focus on Gidan Kwano Campus and nearby areas. It helps students and newcomers find useful places around campus. The project uses HTML, CSS, JavaScript, Leaflet and Firebase. It supports map place submissions that are reviewed by admins, place sharing, walking routes and offline support. Map categories include academic locations, hostels, food, services, transport and other places. The map is still evolving, and its coverage depends on verified contributions. Explore it here: https://chukwuemeka119.github.io/Web/ — GitHub: https://github.com/Chukwuemeka119/Web" },
     { k: ['how does futminna map work', 'what is futminna map', 'about futminna map'], a: "FUTMINNA Map is a campus navigation and place-discovery project for FUTMINNA students and visitors. Users can explore campus locations and submit places for admin review. It is designed to grow through accurate student contributions, so not every location may be listed yet. Open the map: https://chukwuemeka119.github.io/Web/" },
+    { k: ['testimonial', 'testimonials', 'reviews', 'feedback', 'what do people say'], a: "Michael has received encouraging feedback from people who have explored or used projects including FUTMINNA Map and the Mummy Aka Shop solution, as well as other work. This is a general summary of feedback received, not a verbatim customer quote or a formal endorsement. The feedback is appreciated and helps guide ongoing improvements." },
     { k: ['stocksavvy', 'pos', 'inventory'], a: "StockSavvy is a real-time inventory & point-of-sale system for Nigerian businesses — stock tracking, sales logging, multi-user access. Want the link to try it?" },
     { k: ['time', 'long', 'timeline', 'deadline'], a: "Timelines vary by project size — a landing page can take days, a full site or system takes longer. Share your project details and Michael will give you a real estimate." },
     { k: ['location', 'house', 'based'], a: "Michael is based in Nigeria, and works with clients remotely." },
